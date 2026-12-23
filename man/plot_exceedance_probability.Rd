@@ -35,6 +35,7 @@ annotation lines show alert/warning/severe levels.
 }
 \examples{
 library(data.table)
+source(system.file("examples", "data.R", package = "reach.viz"))
 ens <- make_ensemble_dt()
 plot_exceedance_probability(ens, thresholds = c(Alert = 30, Warning = 60))
 

@@ -47,6 +47,7 @@ background layer shows the raw Bronze value for comparison.
 }
 \examples{
 library(data.table)
+source(system.file("examples", "data.R", package = "reach.viz"))
 dt <- make_hydro_dt()
 plot_hydrograph(dt)
 plot_hydrograph(dt, site_col = "site_id", title = "Hourly flow by site")

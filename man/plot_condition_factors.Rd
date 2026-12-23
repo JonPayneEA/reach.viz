@@ -41,6 +41,7 @@ to the model's overall condition rating.
 }
 \examples{
 library(data.table)
+source(system.file("examples", "data.R", package = "reach.viz"))
 dt <- make_condition_dt()
 plot_condition_factors(dt)
 plot_condition_factors(dt[model_id == "FMP_EDEN_v3"])

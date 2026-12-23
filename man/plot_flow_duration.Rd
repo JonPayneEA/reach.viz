@@ -34,6 +34,7 @@ optional grouping variable (e.g. site, season) produces overlaid curves.
 }
 \examples{
 library(data.table)
+source(system.file("examples", "data.R", package = "reach.viz"))
 dt <- make_hydro_dt()
 plot_flow_duration(dt)
 plot_flow_duration(dt, group_col = "site_id", log_y = TRUE)

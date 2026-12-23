@@ -1,6 +1,6 @@
 # ============================================================
-# Tool:         fixtures/data.R
-# Description:  Minimal embedded test data factories for reach.viz tests.
+# Tool:         examples/data.R
+# Description:  Made-up data for the tests and the overview vignette.
 #               No external file dependencies.
 # Flode Module: reach.viz
 # Author:       Jonathan Payne

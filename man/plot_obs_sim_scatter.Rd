@@ -36,6 +36,7 @@ calibration vs. validation period) and faceted by site.
 }
 \examples{
 library(data.table)
+source(system.file("examples", "data.R", package = "reach.viz"))
 dt <- make_obs_sim_dt()
 plot_obs_sim_scatter(dt, colour_by = "period")
 

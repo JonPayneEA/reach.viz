@@ -17,6 +17,8 @@ knitr::opts_chunk$set(
 )
 library(reach.viz)
 library(data.table)
+# Made-up example data: make_hydro_dt() and the other make_*_dt() functions
+source(system.file("examples", "data.R", package = "reach.viz"))
 ```
 
 `reach.viz` provides the team's standard ggplot2 theme and a catalogue of

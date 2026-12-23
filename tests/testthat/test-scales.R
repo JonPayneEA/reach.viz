@@ -1,4 +1,3 @@
-source(testthat::test_path("fixtures", "data.R"))
 
 # QC scales
 test_that("scale_colour_qc() returns a Scale object", {

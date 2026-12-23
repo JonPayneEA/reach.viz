@@ -45,6 +45,7 @@ overlays an observed series.
 }
 \examples{
 library(data.table)
+source(system.file("examples", "data.R", package = "reach.viz"))
 ens <- make_ensemble_dt()
 plot_ensemble_spaghetti(ens)
 

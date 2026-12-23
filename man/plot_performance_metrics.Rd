@@ -35,6 +35,7 @@ metric. Faceted by metric.
 }
 \examples{
 library(data.table)
+source(system.file("examples", "data.R", package = "reach.viz"))
 dt <- make_performance_dt()
 plot_performance_metrics(dt, thresholds = c(NSE = 0.6, KGE = 0.6))
 

@@ -1,4 +1,3 @@
-source(testthat::test_path("fixtures", "data.R"))
 
 # plot_hydrograph ---------------------------------------------------------------
 
