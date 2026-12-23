@@ -46,6 +46,7 @@
 #'
 #' @examples
 #' library(data.table)
+#' source(system.file("examples", "data.R", package = "reach.viz"))
 #' dt <- make_condition_dt()
 #' plot_condition_factors(dt)
 #' plot_condition_factors(dt[model_id == "FMP_EDEN_v3"])
@@ -69,7 +70,7 @@ plot_condition_factors <- function(dt,
   dt_scores <- dt_plot[, .(total_score = sum(get(score_col), na.rm = TRUE)),
                         by = .(model = get(model_col))]
   dt_scores[, rating := as.character(.score_to_rating(total_score))]
-  dt_plot   <- dt_scores[dt_plot, on = setNames("model", model_col)]
+  dt_plot[, rating := dt_scores$rating[match(dt_plot[[model_col]], dt_scores$model)]]
 
   # Close the polygon by duplicating first factor row
   factor_levels <- unique(dt_plot[["factor_label"]])
@@ -154,6 +155,7 @@ plot_condition_factors <- function(dt,
 #'
 #' @examples
 #' library(data.table)
+#' source(system.file("examples", "data.R", package = "reach.viz"))
 #' dt <- make_register_dt()
 #' plot_condition_register(dt)
 #'
