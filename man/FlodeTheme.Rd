@@ -11,22 +11,19 @@ FlodeTheme(
   show_grid = logical(0)
 )
 }
+\arguments{
+\item{base_size}{Base font size in points. Default 11.}
+
+\item{base_family}{Base font family. Default "" (R default sans-serif).}
+
+\item{palette_name}{One of \code{"flood"} (full EA palette) or \code{"minimal"}
+(monochrome with accent).}
+
+\item{show_grid}{Whether to include major gridlines. Default \code{TRUE}.}
+}
 \description{
 Typed configuration object for the reach.viz theme system. Holds palette
 and sizing parameters that \code{theme_flood()} and the scale functions read from.
 Use \code{flode_theme()} as the constructor rather than calling \code{new_object()}
 directly.
 }
-\section{Slots}{
-
-\describe{
-\item{\code{base_size}}{Base font size in points. Default 11.}
-
-\item{\code{base_family}}{Base font family. Default "" (R default sans-serif).}
-
-\item{\code{palette_name}}{One of \code{"flood"} (full EA palette) or \code{"minimal"}
-(monochrome with accent).}
-
-\item{\code{show_grid}}{Whether to include major gridlines. Default \code{TRUE}.}
-}}
-

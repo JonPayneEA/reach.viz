@@ -40,6 +40,7 @@ point shape encodes tier; suspended or deprecated models are shown in grey.
 }
 \examples{
 library(data.table)
+source(system.file("examples", "data.R", package = "reach.viz"))
 dt <- make_register_dt()
 plot_condition_register(dt)
 

@@ -52,6 +52,7 @@ informative message rather than throwing a cryptic error.
 \dontrun{
 # Requires ggraph and igraph
 library(data.table)
+source(system.file("examples", "data.R", package = "reach.viz"))
 connections <- make_connections_dt()
 models      <- make_register_dt()
 plot_model_cascade(connections, models)

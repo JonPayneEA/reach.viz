@@ -1,4 +1,3 @@
-source(testthat::test_path("fixtures", "data.R"))
 
 # plot_qc_heatmap ---------------------------------------------------------------
 
@@ -17,7 +16,7 @@ test_that("plot_qc_heatmap() accepts all three period options", {
 
 test_that("plot_qc_heatmap() rejects invalid period", {
   dt <- make_hydro_dt()
-  expect_error(plot_qc_heatmap(dt, period = "year"), regexp = "period")
+  expect_error(plot_qc_heatmap(dt, period = "year"), regexp = "should be one of")
 })
 
 test_that("plot_qc_heatmap() stops on missing columns", {

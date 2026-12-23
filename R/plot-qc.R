@@ -35,6 +35,7 @@
 #'
 #' @examples
 #' library(data.table)
+#' source(system.file("examples", "data.R", package = "reach.viz"))
 #' dt <- make_hydro_dt()
 #' plot_qc_heatmap(dt)
 #' plot_qc_heatmap(dt, period = "week")
@@ -108,6 +109,7 @@ plot_qc_heatmap <- function(dt,
 #'
 #' @examples
 #' library(data.table)
+#' source(system.file("examples", "data.R", package = "reach.viz"))
 #' dt <- make_hydro_dt()
 #' plot_data_availability(dt)
 #'

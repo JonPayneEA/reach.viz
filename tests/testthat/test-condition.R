@@ -1,4 +1,3 @@
-source(testthat::test_path("fixtures", "data.R"))
 
 # plot_condition_factors --------------------------------------------------------
 
@@ -69,4 +68,14 @@ test_that(".data_type_label() returns units for known codes", {
   expect_match(reach.viz:::.data_type_label("Q"), "m")
   expect_match(reach.viz:::.data_type_label("H"), "Stage")
   expect_match(reach.viz:::.data_type_label("P"), "Rainfall")
+})
+
+test_that("plot_condition_factors() gives each model its own rating, whatever its column is called", {
+  dt <- make_condition_dt()
+  data.table::setnames(dt, "model_id", "asset")
+  p <- plot_condition_factors(dt, model_col = "asset")
+  totals <- dt[, .(total = sum(score)), by = asset]
+  got <- unique(p$data[, .(asset, rating)])
+  expect_equal(got$rating[match(totals$asset, got$asset)],
+               as.character(reach.viz:::.score_to_rating(totals$total)))
 })

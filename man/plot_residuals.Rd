@@ -27,6 +27,7 @@ indicate under-prediction. Optionally faceted by site.
 }
 \examples{
 library(data.table)
+source(system.file("examples", "data.R", package = "reach.viz"))
 dt <- make_residual_dt()
 plot_residuals(dt)
 

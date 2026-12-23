@@ -17,11 +17,11 @@
 #' Use `flode_theme()` as the constructor rather than calling `new_object()`
 #' directly.
 #'
-#' @slot base_size   Base font size in points. Default 11.
-#' @slot base_family Base font family. Default "" (R default sans-serif).
-#' @slot palette_name One of `"flood"` (full EA palette) or `"minimal"`
+#' @param base_size   Base font size in points. Default 11.
+#' @param base_family Base font family. Default "" (R default sans-serif).
+#' @param palette_name One of `"flood"` (full EA palette) or `"minimal"`
 #'   (monochrome with accent).
-#' @slot show_grid   Whether to include major gridlines. Default `TRUE`.
+#' @param show_grid   Whether to include major gridlines. Default `TRUE`.
 #'
 #' @export
 FlodeTheme <- S7::new_class(

@@ -1,4 +1,3 @@
-source(testthat::test_path("fixtures", "data.R"))
 
 test_that("theme_flood() returns a ggplot2 theme object", {
   th <- theme_flood()
@@ -14,7 +13,7 @@ test_that("theme_flood() accepts grid parameter variants", {
 
 test_that("flode_theme() returns a FlodeTheme S7 object", {
   ft <- flode_theme()
-  expect_s3_class(ft, "FlodeTheme")
+  expect_true(S7::S7_inherits(ft, FlodeTheme))
   expect_equal(ft@palette_name, "flood")
   expect_equal(ft@base_size, 11)
 })

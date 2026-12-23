@@ -45,6 +45,7 @@ observed time series can be overlaid.
 }
 \examples{
 library(data.table)
+source(system.file("examples", "data.R", package = "reach.viz"))
 ens <- make_ensemble_dt()
 plot_ensemble_ribbon(ens)
 

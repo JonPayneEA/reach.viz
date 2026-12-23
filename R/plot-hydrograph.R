@@ -35,6 +35,7 @@
 #'
 #' @examples
 #' library(data.table)
+#' source(system.file("examples", "data.R", package = "reach.viz"))
 #' dt <- make_hydro_dt()
 #' plot_hydrograph(dt)
 #' plot_hydrograph(dt, site_col = "site_id", title = "Hourly flow by site")
@@ -116,6 +117,7 @@ plot_hydrograph <- function(dt,
 #'
 #' @examples
 #' library(data.table)
+#' source(system.file("examples", "data.R", package = "reach.viz"))
 #' dt <- make_obs_sim_dt()
 #' plot_obs_sim_ts(dt, title = "Hindcast: Eden at Sheepmount")
 #'
@@ -180,6 +182,7 @@ plot_obs_sim_ts <- function(dt,
 #'
 #' @examples
 #' library(data.table)
+#' source(system.file("examples", "data.R", package = "reach.viz"))
 #' dt <- make_hydro_dt()
 #' plot_flow_duration(dt)
 #' plot_flow_duration(dt, group_col = "site_id", log_y = TRUE)
