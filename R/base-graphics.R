@@ -166,7 +166,18 @@ flood_rain <- function(xmin, xmax, depth, xlim = NULL, ylab = "Rain (mm)", main 
   graphics::abline(h = ticks, col = .role("rule"))
   graphics::axis(2, at = ticks, lwd = 0, las = 1)
   if (any(keep)) {
-    graphics::rect(xmin[keep], 0, xmax[keep], depth[keep], col = .role("rain"), border = NA)
+    from <- xmin[keep]
+    to <- xmax[keep]
+    d <- depth[keep]
+    # A bar thinner than a line would fade into the paper and lose its peak, so it is a line.
+    thin <- to - from < graphics::xinch(1 / 96)
+    if (any(!thin)) {
+      graphics::rect(from[!thin], 0, to[!thin], d[!thin], col = .role("rain"), border = NA)
+    }
+    if (any(thin)) {
+      middle <- (from + (to - from) / 2)[thin]
+      graphics::segments(middle, 0, middle, d[thin], col = .role("rain"), lwd = 1, lend = "butt")
+    }
   }
   invisible(NULL)
 }

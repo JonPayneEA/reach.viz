@@ -61,3 +61,19 @@ test_that("flood_par() returns settings that put the device back", {
   graphics::par(old)
   expect_equal(graphics::par("mar", "las", "cex.lab"), before)
 })
+
+# A bar thinner than a pixel is blended with the paper, so the wettest single hours of a long
+# record faded away. Such bars are drawn as lines, which keep their weight.
+test_that("flood_rain() keeps its bars visible over a long record", {
+  # Two-point lines on the page; the pale gridlines and the axis are few.
+  strokes <- function(n) {
+    file <- tempfile(fileext = ".pdf")
+    on.exit(unlink(file))
+    grDevices::pdf(file, compress = FALSE)
+    flood_rain(seq_len(n) - 1, seq_len(n), rep(c(0, 1), length.out = n))
+    grDevices::dev.off()
+    sum(grepl(" l +S$", readLines(file, warn = FALSE), useBytes = TRUE))
+  }
+  expect_lt(strokes(10), 20)
+  expect_gte(strokes(20000), 10000)
+})
