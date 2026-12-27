@@ -1,6 +1,8 @@
 # reach.viz 0.3.0
 
 - `flood_palette()` gives the six group colours by name, for charts drawn without ggplot2.
+- `flood_plot()`, `flood_bars()`, `flood_key()`, `flood_rain()` and `flood_par()` draw the same style
+  in base R. Four of the packages have base R charts.
 
 # reach.viz 0.2.0
 
