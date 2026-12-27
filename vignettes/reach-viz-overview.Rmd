@@ -51,7 +51,21 @@ Set `base_size` and every other size follows: about 16 for a slide, 11 for a pag
 a page. `theme_flood()` hides legend titles, so put what a legend shows in the subtitle.
 
 Groups with no colour of their own, such as gauges, take six colours in a fixed order from
-`scale_colour_flood()`.
+`scale_colour_flood()`. `flood_palette()` gives the same colours for charts drawn in base R.
+
+For a chart drawn in base R, `flood_plot()`, `flood_bars()` and `flood_rain()` stand in for the
+usual functions, and `flood_key()` puts the legend at the top left:
+
+```{r base-example}
+rain <- c(rep(0, 6), 1, 3, 6, 4, 2, 1, rep(0, 36))
+flow <- 2 + as.numeric(stats::filter(rain, 0.9, method = "recursive"))
+layout(matrix(1:2), heights = c(1, 2))
+flood_rain(0:47, 1:48, rain, main = "A made-up flood")
+flood_par(mar = c(3.6, 4.4, 1.8, 1))
+flood_plot(1:48, flow, type = "l", lwd = 2, col = flood_colours("simulated"),
+           xlab = "Hours", ylab = "Flow (m³/s)", ylim = c(0, max(flow)))
+flood_key("Simulated", col = flood_colours("simulated"), lty = 1)
+```
 
 ---
 

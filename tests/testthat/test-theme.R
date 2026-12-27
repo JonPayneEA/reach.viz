@@ -62,3 +62,10 @@ test_that("flood_colours() gives colours by meaning", {
   expect_true(all(c("rain", "alternative", "threshold", "reference") %in% names(flood_colours())))
   expect_error(flood_colours("teal"), "no colour called teal")
 })
+
+test_that("flood_palette() gives the group colours in order", {
+  expect_equal(flood_palette(2), c(blue = "#0072B2", vermillion = "#D55E00"))
+  s <- scale_colour_flood()
+  expect_equal(unname(s$map(letters[1:6], letters[1:6])), unname(flood_palette()))
+  for (bad in list(0, 7, 1.5, "a", 1:2, NA_real_)) expect_error(flood_palette(bad), "from 1 to 6")
+})

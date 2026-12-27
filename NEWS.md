@@ -1,3 +1,11 @@
+# reach.viz 0.3.0
+
+- `flood_palette()` gives the six group colours by name, for charts drawn without ggplot2.
+- `flood_plot()`, `flood_bars()`, `flood_key()`, `flood_rain()` and `flood_par()` draw the same style
+  in base R. Four of the packages have base R charts.
+- `flood_rain()` draws a bar thinner than a line as a line, so the wettest hour of a long record
+  keeps its full height.
+
 # reach.viz 0.2.0
 
 - **One chart style for Flode.** Observed values are black, the model is blue, and colour marks
