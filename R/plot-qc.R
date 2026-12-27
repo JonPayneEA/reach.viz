@@ -30,8 +30,7 @@
 #'
 #' @details
 #' Each tile shows the proportion of observations in that period × site that
-#' carry the given flag. Tiles are filled from white (0%) to the flag's
-#' canonical colour (100%).
+#' carry the given flag, in one blue that deepens from 0% to 100%.
 #'
 #' @examples
 #' library(data.table)
@@ -69,28 +68,28 @@ plot_qc_heatmap <- function(dt,
     levels = paste0(1:6, " ", .qc_label(1:6))
   )]
 
-  flag_colours <- stats::setNames(
-    c("#2D7D46", "#F9A11B", "#E06B00", "#D4351C", "#767676", "#5694CA"),
-    paste0(1:6, " ", .qc_label(1:6))
-  )
-
   ggplot2::ggplot(dt_prop[flag %in% flag_shown],
                   ggplot2::aes(x = time_period, y = site, fill = prop_flag)) +
-    ggplot2::geom_tile(colour = "#FFFFFF", linewidth = 0.2) +
+    ggplot2::geom_tile(colour = .role("paper"), linewidth = 0.5) +
     ggplot2::facet_wrap(ggplot2::vars(flag_label), ncol = 2L) +
     ggplot2::scale_fill_gradient(
-      low    = "#FFFFFF",
-      high   = "#1B3A6B",
+      low    = .FLOOD_LOW,
+      high   = .FLOOD_HIGH,
       limits = c(0, 1),
       labels = scales::percent_format(accuracy = 1),
       name   = "Proportion"
     ) +
-    ggplot2::scale_x_date(date_labels = "%b %Y", date_breaks = "3 months") +
-    ggplot2::labs(x = NULL, y = NULL) +
+    (if (period == "month") {
+      ggplot2::scale_x_date(date_labels = "%b\n%Y", expand = ggplot2::expansion(mult = 0.01))
+    } else {
+      .time_scale(dt_prop[["time_period"]])
+    }) +
+    ggplot2::labs(x = NULL, y = NULL, subtitle = "Share of readings with each flag") +
     theme_flood(grid = "none") +
     ggplot2::theme(
-      axis.text.x = ggplot2::element_text(angle = 45, hjust = 1, size = 7),
-      panel.border = ggplot2::element_blank()
+      legend.key.width  = ggplot2::unit(3, "lines"),
+      legend.key.height = ggplot2::unit(0.5, "lines"),
+      axis.line.x       = ggplot2::element_blank()
     )
 }
 
@@ -135,12 +134,12 @@ plot_data_availability <- function(dt,
     y    = stats::reorder(site, prop_flag),
     fill = flag_label
   )) +
-    ggplot2::geom_col(width = 0.7) +
-    scale_fill_qc(name = "QC flag") +
+    ggplot2::geom_col(width = 0.6, colour = .role("paper"), linewidth = 0.4) +
+    scale_fill_qc(guide = ggplot2::guide_legend(reverse = TRUE, nrow = 1L)) +
     ggplot2::scale_x_continuous(
       labels = scales::percent_format(accuracy = 1),
       expand = ggplot2::expansion(mult = c(0, 0.02))
     ) +
-    ggplot2::labs(x = "Proportion of record", y = NULL) +
+    ggplot2::labs(x = "Share of the record", y = NULL) +
     theme_flood(grid = "x")
 }

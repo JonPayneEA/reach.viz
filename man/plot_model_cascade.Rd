@@ -39,8 +39,8 @@ A \code{ggraph} / \code{ggplot2} object.
 \description{
 Draws the model cascade defined in the Connection Register as a directed
 acyclic graph. Nodes are flood models; edges are connections. Node colour
-encodes the model's condition rating; node shape encodes its tier; edge
-colour encodes the connection type. Suspended models and deprecated
+encodes the model's condition rating; node shape encodes its tier; line type shows the
+connection type. Suspended models and deprecated
 connections are shown as faded.
 }
 \details{

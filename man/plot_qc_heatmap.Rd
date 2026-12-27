@@ -39,8 +39,7 @@ quality across time and space.
 }
 \details{
 Each tile shows the proportion of observations in that period × site that
-carry the given flag. Tiles are filled from white (0\%) to the flag's
-canonical colour (100\%).
+carry the given flag, in one blue that deepens from 0\% to 100\%.
 }
 \examples{
 library(data.table)

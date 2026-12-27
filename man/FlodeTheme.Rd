@@ -23,7 +23,7 @@ FlodeTheme(
 }
 \description{
 Typed configuration object for the reach.viz theme system. Holds palette
-and sizing parameters that \code{theme_flood()} and the scale functions read from.
+and sizing settings. \code{theme_flood()} does not read it: pass its sizes across.
 Use \code{flode_theme()} as the constructor rather than calling \code{new_object()}
 directly.
 }

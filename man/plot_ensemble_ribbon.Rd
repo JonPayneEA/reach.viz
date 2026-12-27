@@ -31,7 +31,7 @@ widest ribbon, the inner pair the narrower band, and the central value the
 median line. Default \code{c(0.1, 0.25, 0.5, 0.75, 0.9)}.}
 
 \item{obs_dt}{Optional data.table of observed values. Must have the same
-\code{x} column and a column named \code{"value"}. Plotted as a dark navy line.}
+\code{x} column and a column named \code{"value"}. Drawn as a black line.}
 
 \item{site_col}{Optional column for faceting by site.}
 }
@@ -39,9 +39,9 @@ median line. Default \code{c(0.1, 0.25, 0.5, 0.75, 0.9)}.}
 A \code{ggplot} object.
 }
 \description{
-Computes quantiles across ensemble members at each timestep and renders
-them as nested ribbons. The median is drawn as a solid line. An optional
-observed time series can be overlaid.
+Computes quantiles across ensemble members at each timestep and draws them as nested bands of
+one blue, paler as the range widens, with the median as a solid line. An optional observed
+time series can be overlaid.
 }
 \examples{
 library(data.table)

@@ -12,34 +12,30 @@
 
 # QC flag scales ---------------------------------------------------------------
 
-.QC_COLOURS <- c(
-  "1 Good"            = "#2D7D46",
-  "2 Estimated"       = "#F9A11B",
-  "3 Suspect"         = "#E06B00",
-  "4 Rejected"        = "#D4351C",
-  "5 No data"         = "#767676",
-  "6 Below detection" = "#5694CA"
-)
-
-.qc_values <- function() {
-  vals <- c("1", "2", "3", "4", "5", "6")
-  setNames(.QC_COLOURS, vals)
+# Flags reach a chart as codes ("1"), as labels ("Good") or as both ("1 Good"). Any of them finds
+# its value.
+.qc_values <- function(values) {
+  labels <- unname(.QC_LABELS)
+  codes  <- names(.QC_LABELS)
+  c(values, stats::setNames(values, labels),
+    stats::setNames(values, paste(codes, labels)))
 }
 
-.qc_labels <- function() {
-  c("1" = "Good", "2" = "Estimated", "3" = "Suspect",
-    "4" = "Rejected", "5" = "No data", "6" = "Below detection")
+.qc_names <- function(breaks) {
+  unname(.qc_values(.QC_LABELS)[as.character(breaks)])
 }
 
-#' Colour scale for QC flag integers (1–6)
+#' Colour, fill and shape scales for QC flags (1 to 6)
 #'
-#' Maps QC flag codes defined in the Bronze/Silver schema to the EA flood
-#' information palette. Intended for use with a `colour` aesthetic mapped to an
-#' integer QC flag column.
+#' Good readings stay plain, dark as a line and pale grey as a bar, and only the exceptions take
+#' colour. Each flag has its own shape too, so points can be told apart without colour. The
+#' scales take the codes of the Bronze and Silver schema, their labels, or both (`"3"`,
+#' `"Suspect"` or `"3 Suspect"`).
 #'
 #' @param na.value Colour for NA values. Default grey.
-#' @param name    Legend title. Default `"QC flag"`.
-#' @param ...     Additional arguments passed to [ggplot2::scale_colour_manual()].
+#' @param name    Legend title. [theme_flood()] hides it. Default `"QC flag"`.
+#' @param ...     Additional arguments passed to ggplot2's manual scale, such as
+#'   [ggplot2::scale_colour_manual()].
 #'
 #' @return A ggplot2 scale object.
 #'
@@ -51,54 +47,53 @@
 #'   val  = runif(10, 0, 5),
 #'   flag = sample(1:4, 10, replace = TRUE)
 #' )
-#' ggplot(dt, aes(t, val, colour = factor(flag))) +
+#' ggplot(dt, aes(t, val, colour = factor(flag), shape = factor(flag))) +
 #'   geom_point() +
-#'   scale_colour_qc()
+#'   scale_colour_qc() +
+#'   scale_shape_qc()
 #'
 #' @export
-scale_colour_qc <- function(na.value = "#767676", name = "QC flag", ...) {
+scale_colour_qc <- function(na.value = "grey55", name = "QC flag", ...) {
   ggplot2::scale_colour_manual(
-    values   = .qc_values(),
-    labels   = .qc_labels(),
+    values   = .qc_values(.QC_COLOURS),
+    labels   = .qc_names,
     na.value = na.value,
     name     = name,
     ...
   )
 }
 
-#' Fill scale for QC flag integers (1–6)
-#'
-#' @inheritParams scale_colour_qc
-#' @return A ggplot2 scale object.
+#' @rdname scale_colour_qc
 #' @export
-scale_fill_qc <- function(na.value = "#767676", name = "QC flag", ...) {
+scale_fill_qc <- function(na.value = "grey55", name = "QC flag", ...) {
   ggplot2::scale_fill_manual(
-    values   = .qc_values(),
-    labels   = .qc_labels(),
+    values   = .qc_values(.QC_FILLS),
+    labels   = .qc_names,
     na.value = na.value,
     name     = name,
     ...
   )
+}
+
+#' @rdname scale_colour_qc
+#' @export
+scale_shape_qc <- function(name = "QC flag", ...) {
+  ggplot2::scale_shape_manual(values = .qc_values(.QC_SHAPES), labels = .qc_names, name = name,
+                              ...)
 }
 
 # Condition rating scales ------------------------------------------------------
 
-.CONDITION_COLOURS <- c(
-  "Good"               = "#2D7D46",
-  "Satisfactory"       = "#009FAF",
-  "Requires Attention" = "#F9A11B",
-  "Poor"               = "#E06B00",
-  "Critical"           = "#D4351C"
-)
+.CONDITION_LEVELS <- names(.CONDITION_COLOURS)
 
-.CONDITION_LEVELS <- c("Critical", "Poor", "Requires Attention",
-                        "Satisfactory", "Good")
+# The ratings in the data, best first, so the legend holds no empty keys.
+.condition_limits <- function(x) intersect(.CONDITION_LEVELS, x)
 
 #' Colour scale for model condition ratings
 #'
-#' Maps the five condition rating bands (Critical through Good) to a
-#' traffic-light colour sequence. Levels are ordered from worst to best so that
-#' sorted outputs place Critical at the bottom and Good at the top.
+#' Maps the five condition ratings to colours from blue (Good) through grey to orange
+#' (Critical), which read with any colour vision, unlike green to red. The legend lists the
+#' ratings in the data, best first.
 #'
 #' @param na.value Colour for NA values.
 #' @param name    Legend title. Default `"Condition"`.
@@ -119,25 +114,22 @@ scale_fill_qc <- function(na.value = "#767676", name = "QC flag", ...) {
 #'   scale_colour_condition()
 #'
 #' @export
-scale_colour_condition <- function(na.value = "#767676", name = "Condition", ...) {
+scale_colour_condition <- function(na.value = "grey55", name = "Condition", ...) {
   ggplot2::scale_colour_manual(
     values = .CONDITION_COLOURS,
-    limits = .CONDITION_LEVELS,
+    limits = .condition_limits,
     name   = name,
     na.value = na.value,
     ...
   )
 }
 
-#' Fill scale for model condition ratings
-#'
-#' @inheritParams scale_colour_condition
-#' @return A ggplot2 scale object.
+#' @rdname scale_colour_condition
 #' @export
-scale_fill_condition <- function(na.value = "#767676", name = "Condition", ...) {
+scale_fill_condition <- function(na.value = "grey55", name = "Condition", ...) {
   ggplot2::scale_fill_manual(
     values = .CONDITION_COLOURS,
-    limits = .CONDITION_LEVELS,
+    limits = .condition_limits,
     name   = name,
     na.value = na.value,
     ...
@@ -146,17 +138,10 @@ scale_fill_condition <- function(na.value = "#767676", name = "Condition", ...) 
 
 # Tier scales ------------------------------------------------------------------
 
-.TIER_COLOURS <- c(
-  "Tier 3" = "#1B3A6B",
-  "Tier 2" = "#5694CA",
-  "Tier 1" = "#767676"
-)
-
 #' Colour scale for asset tiers
 #'
 #' Maps Tier 3 (Operational), Tier 2 (Analytical), and Tier 1 (Experimental)
-#' to navy, blue, and grey respectively. Tier 3 receives the most prominent
-#' colour to reflect its higher operational significance.
+#' to blue, pale blue and grey. Tier 3 takes the strongest colour, as the operational tier.
 #'
 #' @param name    Legend title. Default `"Tier"`.
 #' @param ...     Additional arguments passed to [ggplot2::scale_colour_manual()].
@@ -166,27 +151,18 @@ scale_colour_tier <- function(name = "Tier", ...) {
   ggplot2::scale_colour_manual(values = .TIER_COLOURS, name = name, ...)
 }
 
-#' Fill scale for asset tiers
-#'
-#' @inheritParams scale_colour_tier
-#' @return A ggplot2 scale object.
+#' @rdname scale_colour_tier
 #' @export
 scale_fill_tier <- function(name = "Tier", ...) {
   ggplot2::scale_fill_manual(values = .TIER_COLOURS, name = name, ...)
 }
 
-# General flood palette --------------------------------------------------------
+# Groups -----------------------------------------------------------------------
 
-.FLOOD_DISCRETE <- c(
-  "#009FAF", "#1B3A6B", "#F9A11B", "#2D7D46",
-  "#D4351C", "#5694CA", "#767676"
-)
-
-#' General discrete colour scale using the EA flood palette
+#' Colour and fill scales for groups
 #'
-#' Provides up to seven distinct colours drawn from the EA flood information
-#' palette. Use for grouping variables that do not correspond to QC flags,
-#' condition ratings, or tiers.
+#' Six colours in a fixed order, for gauges, sites, methods and other groups with no colour of
+#' their own. With more than six groups, use facets instead: ggplot2 stops with an error.
 #'
 #' @param name    Legend title. Default `"Group"`.
 #' @param ...     Additional arguments passed to [ggplot2::scale_colour_manual()].

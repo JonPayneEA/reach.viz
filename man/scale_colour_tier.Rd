@@ -2,9 +2,12 @@
 % Please edit documentation in R/scales.R
 \name{scale_colour_tier}
 \alias{scale_colour_tier}
+\alias{scale_fill_tier}
 \title{Colour scale for asset tiers}
 \usage{
 scale_colour_tier(name = "Tier", ...)
+
+scale_fill_tier(name = "Tier", ...)
 }
 \arguments{
 \item{name}{Legend title. Default \code{"Tier"}.}
@@ -16,6 +19,5 @@ A ggplot2 scale object.
 }
 \description{
 Maps Tier 3 (Operational), Tier 2 (Analytical), and Tier 1 (Experimental)
-to navy, blue, and grey respectively. Tier 3 receives the most prominent
-colour to reflect its higher operational significance.
+to blue, pale blue and grey. Tier 3 takes the strongest colour, as the operational tier.
 }

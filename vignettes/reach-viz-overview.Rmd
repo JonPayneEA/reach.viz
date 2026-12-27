@@ -27,15 +27,31 @@ returns a `ggplot` object that can be composed with further layers.
 
 ---
 
-## Theme
+## The style
+
+Observed values are always black and the model is always blue. Colour marks what needs
+attention, and every chart reads with any colour vision.
 
 ```{r theme-example}
 library(ggplot2)
-ggplot(data.frame(x = 1:10, y = cumsum(rnorm(10))), aes(x, y)) +
-  geom_line(colour = "#009FAF", linewidth = 0.8) +
-  labs(title = "theme_flood() example", x = "Time step", y = "Value") +
+flow <- make_ensemble_dt()[, .(simulated = mean(value)), by = timestamp]
+ggplot(flow, aes(timestamp, simulated)) +
+  geom_line(colour = flood_colours("simulated"), linewidth = 0.8) +
+  labs(title = "Simulated flow", subtitle = "A made-up flood", x = NULL, y = "Flow (m³/s)") +
   theme_flood()
 ```
+
+`flood_colours()` gives each colour by what it means:
+
+```{r colours}
+flood_colours(c("observed", "simulated", "rain", "alternative", "threshold", "reference"))
+```
+
+Set `base_size` and every other size follows: about 16 for a slide, 11 for a page and 8 for half
+a page. `theme_flood()` hides legend titles, so put what a legend shows in the subtitle.
+
+Groups with no colour of their own, such as gauges, take six colours in a fixed order from
+`scale_colour_flood()`.
 
 ---
 

@@ -15,8 +15,8 @@
 #'
 #' Draws the model cascade defined in the Connection Register as a directed
 #' acyclic graph. Nodes are flood models; edges are connections. Node colour
-#' encodes the model's condition rating; node shape encodes its tier; edge
-#' colour encodes the connection type. Suspended models and deprecated
+#' encodes the model's condition rating; node shape encodes its tier; line type shows the
+#' connection type. Suspended models and deprecated
 #' connections are shown as faded.
 #'
 #' Requires the `ggraph` and `igraph` packages, which are listed in
@@ -97,73 +97,75 @@ plot_model_cascade <- function(connections_dt,
     vertices = nodes_in
   )
 
-  tier_shapes <- c("Tier 3" = 21L, "Tier 2" = 22L, "Tier 1" = 24L, "Unknown" = 23L)
+  tier_shapes <- c("Tier 3" = 21L, "Tier 2" = 24L, "Tier 1" = 22L, "Unknown" = 23L)
 
   rating_colours_ext <- c(
     .CONDITION_COLOURS,
-    "Unknown" = "#D8D8D8"
+    "Unknown" = .role("paper")
   )
 
-  edge_type_colours <- c(
-    "Upstream inflow"        = "#1B3A6B",
-    "Downstream boundary"    = "#009FAF",
-    "Intermediate routing"   = "#F9A11B",
-    "Ensemble feed"          = "#2D7D46",
-    "Unknown"                = "#767676"
+  # Colour already means condition, so the connections differ by line type.
+  edge_types <- c(
+    "Upstream inflow"      = "solid",
+    "Downstream boundary"  = "62",
+    "Intermediate routing" = "22",
+    "Ensemble feed"        = "6222",
+    "Unknown"              = "13"
   )
 
   ggraph::ggraph(g, layout = layout) +
     ggraph::geom_edge_link(
       ggplot2::aes(
-        colour = connection_type,
+        linetype = connection_type,
         alpha  = ifelse(status == "Active", 1.0, 0.3)
       ),
       arrow          = grid::arrow(length = grid::unit(3, "mm"),
                                    type   = "closed"),
       end_cap        = ggraph::circle(5, "mm"),
-      linewidth      = 0.8,
-      show.legend    = TRUE
+      colour         = .role("soft"),
+      linewidth      = 0.6,
+      show.legend    = c(edge_linetype = TRUE, fill = FALSE, shape = FALSE)
     ) +
     ggraph::geom_node_point(
       ggplot2::aes(
-        fill   = condition_rating,
-        shape  = tier,
-        colour = condition_rating,
-        alpha  = ifelse(status == "Active", 1.0, 0.35),
-        size   = 5
+        fill  = condition_rating,
+        shape = tier,
+        alpha = ifelse(status == "Active", 1.0, 0.35)
       ),
-      stroke = 0.8
+      colour = .role("ink"),
+      size   = 5,
+      stroke = 0.5
     ) +
     ggraph::geom_node_label(
       ggplot2::aes(label = name),
       repel     = TRUE,
       size      = 2.8,
-      colour    = "#383838",
+      colour    = .role("ink"),
       label.size = 0,
-      fill       = "#FFFFFF"
+      fill       = .role("paper")
     ) +
     ggplot2::scale_fill_manual(
       values = rating_colours_ext,
-      name   = "Condition"
-    ) +
-    ggplot2::scale_colour_manual(
-      values = rating_colours_ext,
-      guide  = "none"
+      limits = function(x) intersect(names(rating_colours_ext), x),
+      name   = "Condition",
+      guide  = ggplot2::guide_legend(order = 1L, override.aes = list(shape = 21L))
     ) +
     ggplot2::scale_shape_manual(
       values = tier_shapes,
-      name   = "Tier"
+      name   = "Tier",
+      guide  = ggplot2::guide_legend(order = 2L)
     ) +
-    ggraph::scale_edge_colour_manual(
-      values = edge_type_colours,
-      name   = "Connection type"
+    ggraph::scale_edge_linetype_manual(
+      values = edge_types,
+      name   = "Connection type",
+      guide  = ggplot2::guide_legend(order = 3L)
     ) +
     ggplot2::scale_alpha_identity(guide = "none") +
-    ggplot2::scale_size_identity() +
     ggplot2::theme_void(base_size = 10) +
     ggplot2::theme(
       legend.position  = "right",
-      plot.background  = ggplot2::element_rect(fill = "#FFFFFF", colour = NA),
-      legend.key       = ggplot2::element_rect(fill = "#FFFFFF", colour = NA)
+      plot.background  = ggplot2::element_rect(fill = .role("paper"), colour = NA),
+      legend.key.width = ggplot2::unit(2, "lines"),
+      text             = ggplot2::element_text(colour = .role("ink"))
     )
 }

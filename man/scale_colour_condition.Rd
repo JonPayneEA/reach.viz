@@ -2,9 +2,12 @@
 % Please edit documentation in R/scales.R
 \name{scale_colour_condition}
 \alias{scale_colour_condition}
+\alias{scale_fill_condition}
 \title{Colour scale for model condition ratings}
 \usage{
-scale_colour_condition(na.value = "#767676", name = "Condition", ...)
+scale_colour_condition(na.value = "grey55", name = "Condition", ...)
+
+scale_fill_condition(na.value = "grey55", name = "Condition", ...)
 }
 \arguments{
 \item{na.value}{Colour for NA values.}
@@ -17,9 +20,9 @@ scale_colour_condition(na.value = "#767676", name = "Condition", ...)
 A ggplot2 scale object.
 }
 \description{
-Maps the five condition rating bands (Critical through Good) to a
-traffic-light colour sequence. Levels are ordered from worst to best so that
-sorted outputs place Critical at the bottom and Good at the top.
+Maps the five condition ratings to colours from blue (Good) through grey to orange
+(Critical), which read with any colour vision, unlike green to red. The legend lists the
+ratings in the data, best first.
 }
 \examples{
 library(ggplot2)

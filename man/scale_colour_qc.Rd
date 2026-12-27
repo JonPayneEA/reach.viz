@@ -2,24 +2,32 @@
 % Please edit documentation in R/scales.R
 \name{scale_colour_qc}
 \alias{scale_colour_qc}
-\title{Colour scale for QC flag integers (1–6)}
+\alias{scale_fill_qc}
+\alias{scale_shape_qc}
+\title{Colour, fill and shape scales for QC flags (1 to 6)}
 \usage{
-scale_colour_qc(na.value = "#767676", name = "QC flag", ...)
+scale_colour_qc(na.value = "grey55", name = "QC flag", ...)
+
+scale_fill_qc(na.value = "grey55", name = "QC flag", ...)
+
+scale_shape_qc(name = "QC flag", ...)
 }
 \arguments{
 \item{na.value}{Colour for NA values. Default grey.}
 
-\item{name}{Legend title. Default \code{"QC flag"}.}
+\item{name}{Legend title. \code{\link[=theme_flood]{theme_flood()}} hides it. Default \code{"QC flag"}.}
 
-\item{...}{Additional arguments passed to \code{\link[ggplot2:scale_manual]{ggplot2::scale_colour_manual()}}.}
+\item{...}{Additional arguments passed to ggplot2's manual scale, such as
+\code{\link[ggplot2:scale_manual]{ggplot2::scale_colour_manual()}}.}
 }
 \value{
 A ggplot2 scale object.
 }
 \description{
-Maps QC flag codes defined in the Bronze/Silver schema to the EA flood
-information palette. Intended for use with a \code{colour} aesthetic mapped to an
-integer QC flag column.
+Good readings stay plain, dark as a line and pale grey as a bar, and only the exceptions take
+colour. Each flag has its own shape too, so points can be told apart without colour. The
+scales take the codes of the Bronze and Silver schema, their labels, or both (\code{"3"},
+\code{"Suspect"} or \code{"3 Suspect"}).
 }
 \examples{
 library(ggplot2)
@@ -29,8 +37,9 @@ dt <- data.table(
   val  = runif(10, 0, 5),
   flag = sample(1:4, 10, replace = TRUE)
 )
-ggplot(dt, aes(t, val, colour = factor(flag))) +
+ggplot(dt, aes(t, val, colour = factor(flag), shape = factor(flag))) +
   geom_point() +
-  scale_colour_qc()
+  scale_colour_qc() +
+  scale_shape_qc()
 
 }

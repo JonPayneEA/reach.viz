@@ -25,7 +25,7 @@ plot_ensemble_spaghetti(
 \item{member_col}{Name of the ensemble member column.
 Default \code{"ensemble_member"}.}
 
-\item{highlight_median}{Logical. Draw the ensemble median as a solid navy
+\item{highlight_median}{Logical. Draw the ensemble median as a solid blue
 line. Default \code{TRUE}.}
 
 \item{alpha}{Opacity of individual member lines. Default \code{0.25}.}
