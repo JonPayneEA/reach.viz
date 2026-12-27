@@ -2,7 +2,7 @@
 % Please edit documentation in R/theme.R
 \name{theme_flood}
 \alias{theme_flood}
-\title{EA flood information ggplot2 theme}
+\title{The Flode chart theme}
 \usage{
 theme_flood(base_size = 11, base_family = "", grid = "y")
 }
@@ -11,16 +11,19 @@ theme_flood(base_size = 11, base_family = "", grid = "y")
 
 \item{base_family}{Base font family. Default \code{""}.}
 
-\item{grid}{Which gridlines to show. One of \code{"xy"}, \code{"x"}, \code{"y"},
-or \code{"none"}. Default \code{"y"}.}
+\item{grid}{Which gridlines to show. One of \code{"y"} (the default), \code{"x"}, \code{"xy"} or
+\code{"none"}.}
 }
 \value{
 A \code{ggplot2::theme} object.
 }
 \description{
-A clean ggplot2 theme using the EA flood information colour palette. Designed
-for hydrological time series, ensemble plots, and governance dashboards. Built
-on \code{ggplot2::theme_minimal()} with modifications for the team's visual style.
+One look for every Flode chart: a white page, gridlines only where they help, the title and
+legend at the top left, and quiet axes. Every size follows from \code{base_size}, so set that and
+nothing else: about 16 for a slide, 11 for a page and 8 for half a page.
+}
+\details{
+The theme hides legend titles, so say what a legend shows in the subtitle if its labels do not.
 }
 \examples{
 library(ggplot2)
@@ -28,4 +31,7 @@ ggplot(mtcars, aes(wt, mpg)) +
   geom_point() +
   theme_flood()
 
+}
+\seealso{
+\code{\link[=flood_colours]{flood_colours()}} for the colours that go with it.
 }

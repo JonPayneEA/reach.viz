@@ -42,15 +42,7 @@
 #' @return Character vector of labels
 #' @noRd
 .qc_label <- function(flag_int) {
-  labels <- c(
-    "1" = "Good",
-    "2" = "Estimated",
-    "3" = "Suspect",
-    "4" = "Rejected",
-    "5" = "No data",
-    "6" = "Below detection"
-  )
-  unname(labels[as.character(flag_int)])
+  unname(.QC_LABELS[as.character(flag_int)])
 }
 
 #' Map condition score (0–10) to rating string
@@ -133,4 +125,32 @@
       call. = FALSE
     )
   }
+}
+
+#' A time axis with short UK dates, or NULL when the column is not a time
+#'
+#' @param x The column on the axis
+#' @return A ggplot2 scale or NULL
+#' @noRd
+.time_scale <- function(x) {
+  expand <- ggplot2::expansion(mult = 0.01)
+  if (inherits(x, "POSIXct")) {
+    tz <- attr(x, "tzone")[1L]
+    if (is.null(tz) || is.na(tz) || !nzchar(tz)) tz <- Sys.timezone()
+    return(ggplot2::scale_x_datetime(labels = scales::label_date_short(tz = tz), expand = expand))
+  }
+  if (inherits(x, "Date")) {
+    return(ggplot2::scale_x_date(labels = scales::label_date_short(), expand = expand))
+  }
+  NULL
+}
+
+#' The commonest time step of a series, for the width of its bars
+#'
+#' @param x Times, dates or numbers
+#' @return A number: seconds for times, days for dates
+#' @noRd
+.bar_width <- function(x) {
+  steps <- diff(sort(unique(as.numeric(x))))
+  if (length(steps)) stats::median(steps) else 1
 }

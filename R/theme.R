@@ -13,7 +13,7 @@
 #' FlodeTheme S7 class
 #'
 #' Typed configuration object for the reach.viz theme system. Holds palette
-#' and sizing parameters that `theme_flood()` and the scale functions read from.
+#' and sizing settings. `theme_flood()` does not read it: pass its sizes across.
 #' Use `flode_theme()` as the constructor rather than calling `new_object()`
 #' directly.
 #'
@@ -78,56 +78,24 @@ print.FlodeTheme <- function(x, ...) {
   invisible(x)
 }
 
-# Internal palette definition --------------------------------------------------
-
-.FLOOD_PALETTE <- list(
-  teal       = "#009FAF",
-  amber      = "#F9A11B",
-  red        = "#D4351C",
-  navy       = "#1B3A6B",
-  blue       = "#5694CA",
-  offwhite   = "#F4F4F4",
-  mid_grey   = "#767676",
-  dark_grey  = "#383838",
-
-  qc = c(
-    "1" = "#2D7D46",
-    "2" = "#F9A11B",
-    "3" = "#E06B00",
-    "4" = "#D4351C",
-    "5" = "#767676",
-    "6" = "#5694CA"
-  ),
-
-  condition = c(
-    "Good"               = "#2D7D46",
-    "Satisfactory"       = "#009FAF",
-    "Requires Attention" = "#F9A11B",
-    "Poor"               = "#E06B00",
-    "Critical"           = "#D4351C"
-  ),
-
-  tier = c(
-    "Tier 3" = "#1B3A6B",
-    "Tier 2" = "#5694CA",
-    "Tier 1" = "#767676"
-  )
-)
-
 # Main theme -------------------------------------------------------------------
 
-#' EA flood information ggplot2 theme
+#' The Flode chart theme
 #'
-#' A clean ggplot2 theme using the EA flood information colour palette. Designed
-#' for hydrological time series, ensemble plots, and governance dashboards. Built
-#' on `ggplot2::theme_minimal()` with modifications for the team's visual style.
+#' One look for every Flode chart: a white page, gridlines only where they help, the title and
+#' legend at the top left, and quiet axes. Every size follows from `base_size`, so set that and
+#' nothing else: about 16 for a slide, 11 for a page and 8 for half a page.
+#'
+#' The theme hides legend titles, so say what a legend shows in the subtitle if its labels do not.
 #'
 #' @param base_size   Base font size in points. Default `11`.
 #' @param base_family Base font family. Default `""`.
-#' @param grid        Which gridlines to show. One of `"xy"`, `"x"`, `"y"`,
-#'   or `"none"`. Default `"y"`.
+#' @param grid        Which gridlines to show. One of `"y"` (the default), `"x"`, `"xy"` or
+#'   `"none"`.
 #'
 #' @return A `ggplot2::theme` object.
+#'
+#' @seealso [flood_colours()] for the colours that go with it.
 #'
 #' @examples
 #' library(ggplot2)
@@ -137,47 +105,48 @@ print.FlodeTheme <- function(x, ...) {
 #'
 #' @export
 theme_flood <- function(base_size = 11, base_family = "", grid = "y") {
-  show_x <- grid %in% c("xy", "x")
-  show_y <- grid %in% c("xy", "y")
+  if (!is.character(grid) || length(grid) != 1L || !grid %in% c("y", "x", "xy", "none")) {
+    stop("theme_flood(): `grid` must be \"y\", \"x\", \"xy\" or \"none\".", call. = FALSE)
+  }
+  rel  <- ggplot2::rel
+  text <- ggplot2::element_text
+  line <- ggplot2::element_line
+  none <- ggplot2::element_blank()
+  page <- ggplot2::element_rect(fill = .role("paper"), colour = NA)
+  soft <- .role("soft")
+  axis <- .role("reference")
+  grid_line <- function(on) if (on) line(colour = .role("rule"), linewidth = 0.35) else none
 
-  base <- ggplot2::theme_minimal(base_size = base_size, base_family = base_family)
-
-  base +
+  ggplot2::theme_minimal(base_size = base_size, base_family = base_family) +
     ggplot2::theme(
-      # Panel
-      panel.background  = ggplot2::element_rect(fill = "#FFFFFF", colour = NA),
-      panel.border      = ggplot2::element_rect(fill = NA, colour = "#D8D8D8", linewidth = 0.4),
-      panel.grid.major.x = if (show_x) ggplot2::element_line(colour = "#E8E8E8", linewidth = 0.3) else ggplot2::element_blank(),
-      panel.grid.major.y = if (show_y) ggplot2::element_line(colour = "#E8E8E8", linewidth = 0.3) else ggplot2::element_blank(),
-      panel.grid.minor  = ggplot2::element_blank(),
+      text = text(colour = .role("ink")),
+      plot.background  = page,
+      panel.background = page,
 
-      # Plot
-      plot.background   = ggplot2::element_rect(fill = "#FFFFFF", colour = NA),
-      plot.title        = ggplot2::element_text(colour = "#383838", face = "bold",
-                                                size = base_size * 1.15, margin = ggplot2::margin(b = 4)),
-      plot.subtitle     = ggplot2::element_text(colour = "#767676", size = base_size * 0.95,
-                                                margin = ggplot2::margin(b = 8)),
-      plot.caption      = ggplot2::element_text(colour = "#767676", size = base_size * 0.8,
-                                                hjust = 0, margin = ggplot2::margin(t = 6)),
-      plot.margin       = ggplot2::margin(12, 16, 8, 12),
+      panel.grid.minor   = none,
+      panel.grid.major.x = grid_line(grid %in% c("xy", "x")),
+      panel.grid.major.y = grid_line(grid %in% c("xy", "y")),
 
-      # Axes
-      axis.title        = ggplot2::element_text(colour = "#383838", size = base_size * 0.9),
-      axis.text         = ggplot2::element_text(colour = "#767676", size = base_size * 0.85),
-      axis.line         = ggplot2::element_line(colour = "#D8D8D8", linewidth = 0.4),
-      axis.ticks        = ggplot2::element_line(colour = "#D8D8D8", linewidth = 0.3),
+      axis.title   = text(colour = soft, size = rel(0.92)),
+      axis.text    = text(colour = soft),
+      axis.line.x  = line(colour = axis, linewidth = 0.4),
+      axis.ticks.x = line(colour = axis, linewidth = 0.3),
 
-      # Legend
-      legend.background = ggplot2::element_rect(fill = "#FFFFFF", colour = NA),
-      legend.key        = ggplot2::element_rect(fill = "#FFFFFF", colour = NA),
-      legend.title      = ggplot2::element_text(colour = "#383838", size = base_size * 0.85,
-                                                face = "bold"),
-      legend.text       = ggplot2::element_text(colour = "#767676", size = base_size * 0.8),
-      legend.position   = "right",
+      legend.position      = "top",
+      legend.justification = "left",
+      legend.location      = "plot",
+      legend.title         = none,
+      legend.key.height    = ggplot2::unit(0.9, "lines"),
+      legend.key.width     = ggplot2::unit(1.6, "lines"),
+      legend.margin        = ggplot2::margin(0, 0, 0, 0),
 
-      # Strip (facets)
-      strip.background  = ggplot2::element_rect(fill = "#F4F4F4", colour = "#D8D8D8", linewidth = 0.3),
-      strip.text        = ggplot2::element_text(colour = "#383838", size = base_size * 0.85,
-                                                margin = ggplot2::margin(4, 6, 4, 6))
+      plot.title            = text(face = "bold", size = rel(1.15)),
+      plot.title.position   = "plot",
+      plot.subtitle         = text(colour = soft, margin = ggplot2::margin(b = 6)),
+      plot.caption          = text(colour = soft, hjust = 0, size = rel(0.8)),
+      plot.caption.position = "plot",
+      plot.margin           = ggplot2::margin(8, 12, 6, 8),
+
+      strip.text = text(hjust = 0, face = "bold", colour = .role("ink"))
     )
 }

@@ -29,9 +29,8 @@ annotate (e.g. \code{c(Alert = 50, Warning = 100, Severe = 150)}).}
 A \code{ggplot} object.
 }
 \description{
-Computes the empirical probability of exceeding a set of thresholds across
-ensemble members and draws the exceedance curve. Optional threshold
-annotation lines show alert/warning/severe levels.
+Draws, for each value, the share of members that reach it at some point in the forecast: the
+chance of the peak getting that high. Optional lines mark alert, warning or other levels.
 }
 \examples{
 library(data.table)

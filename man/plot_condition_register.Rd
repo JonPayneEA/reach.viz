@@ -35,8 +35,8 @@ A \code{ggplot} object.
 }
 \description{
 Draws a horizontal lollipop chart of all models in the register, sorted by
-condition score (worst at the top). Point colour encodes the condition rating;
-point shape encodes tier; suspended or deprecated models are shown in grey.
+condition score (worst at the top). Point colour is the condition rating and point shape the
+tier. Suspended and deprecated models are hollow.
 }
 \examples{
 library(data.table)

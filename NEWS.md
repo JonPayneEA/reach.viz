@@ -1,0 +1,26 @@
+# reach.viz 0.2.0
+
+- **One chart style for Flode.** Observed values are black, the model is blue, and colour marks
+  what needs attention. The colours are the Okabe-Ito set, which reads with any colour vision.
+  Teal and navy are gone.
+- `theme_flood()` puts the title and legend at the top left, drops the frame and hides legend
+  titles. Every size follows from `base_size`.
+- `flood_colours()` is new: the colours by what they mean, for charts outside this package.
+- `scale_colour_flood()` has six group colours in a new order. It had seven, two of them hard to
+  tell apart.
+- Quality flags have a shape each as well as a colour, with `scale_shape_qc()`. Good readings
+  stay plain.
+- Condition ratings run from blue to orange, in place of green to red.
+
+## Fixes
+
+- `plot_hydrograph()` and `plot_data_availability()` drew every flag in the same grey. The flag
+  scales now take codes, labels or both.
+- `plot_exceedance_probability()` counted every time step of every member and divided by the
+  number of members, so it gave probabilities far above 1 and hid them. It now gives the share of
+  members whose highest value reaches each level. **Do not rely on earlier versions of this
+  chart.**
+- `plot_residuals()` drew bars one second wide, too thin to see.
+- `plot_condition_factors()` closes its outline and no longer cuts off its labels.
+- `plot_performance_metrics()` no longer colours a high value green whatever the metric. For a
+  false alarm ratio, high is bad.

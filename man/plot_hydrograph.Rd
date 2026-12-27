@@ -41,8 +41,8 @@ from the \code{data_type} column if present, otherwise \code{y} is used.}
 A \code{ggplot} object. Add further layers with \code{+}.
 }
 \description{
-Draws a line plot of hydrometric data where line colour encodes the QC flag
-value. Flags 4 and 5 (Rejected, No data) are drawn as gaps. An optional
+Draws the record as a plain line and marks only the flagged readings, each flag with its own
+colour and shape. The line breaks where readings are Rejected (4) or missing (5). An optional
 background layer shows the raw Bronze value for comparison.
 }
 \examples{

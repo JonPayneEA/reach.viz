@@ -33,3 +33,32 @@ test_that("theme_flood() integrates with ggplot without error", {
     theme_flood()
   expect_s3_class(p, "ggplot")
 })
+
+test_that("theme_flood() draws the gridlines asked for, and refuses anything else", {
+  drawn <- function(grid) {
+    th <- theme_flood(grid = grid)
+    c(x = !inherits(th$panel.grid.major.x, "element_blank"),
+      y = !inherits(th$panel.grid.major.y, "element_blank"))
+  }
+  expect_equal(drawn("y"),    c(x = FALSE, y = TRUE))
+  expect_equal(drawn("x"),    c(x = TRUE,  y = FALSE))
+  expect_equal(drawn("xy"),   c(x = TRUE,  y = TRUE))
+  expect_equal(drawn("none"), c(x = FALSE, y = FALSE))
+  expect_error(theme_flood(grid = "both"), "`grid` must be")
+})
+
+test_that("every text size follows base_size", {
+  size <- function(base, element) {
+    ggplot2::calc_element(element, theme_flood(base_size = base))$size
+  }
+  for (element in c("plot.title", "axis.text.x", "axis.title.x", "legend.text", "strip.text.x")) {
+    expect_equal(size(16, element), 2 * size(8, element), label = element)
+  }
+})
+
+test_that("flood_colours() gives colours by meaning", {
+  expect_equal(flood_colours(c("simulated", "observed")),
+               c(simulated = "#0072B2", observed = "#000000"))
+  expect_true(all(c("rain", "alternative", "threshold", "reference") %in% names(flood_colours())))
+  expect_error(flood_colours("teal"), "no colour called teal")
+})

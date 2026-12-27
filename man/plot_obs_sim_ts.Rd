@@ -31,8 +31,7 @@ simulated value. Wide format: one row per timestamp (per site).}
 A \code{ggplot} object.
 }
 \description{
-Draws a paired line chart with observed values in dark navy and simulated
-values in teal. Optionally faceted by site.
+Draws observed values in black and simulated values in blue. Optionally faceted by site.
 }
 \examples{
 library(data.table)

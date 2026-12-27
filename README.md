@@ -30,13 +30,21 @@ Dependencies are pinned via `renv`. Run `renv::restore()` after cloning.
 library(reach.viz)
 library(ggplot2)
 
-# Team ggplot2 theme
-ggplot(df, aes(x, y)) + geom_line() + theme_flood()
+# The Flode theme, and colours by what they mean: observed is black, the model is blue
+ggplot(df, aes(x, y)) +
+  geom_line(colour = flood_colours("simulated")) +
+  theme_flood()
 
-# QC flag colour scale (integer 1–6)
-ggplot(dt, aes(timestamp, qc_value, colour = factor(qc_flag))) +
+# QC flags, 1 to 6: a colour and a shape each
+ggplot(dt, aes(timestamp, qc_value, colour = factor(qc_flag), shape = factor(qc_flag))) +
+  geom_point() +
+  scale_colour_qc() +
+  scale_shape_qc()
+
+# Groups: up to six colours in a fixed order
+ggplot(dt, aes(timestamp, qc_value, colour = site_id)) +
   geom_line() +
-  scale_colour_qc()
+  scale_colour_flood()
 
 # Condition rating scale
 ggplot(dt, aes(model, score, colour = condition_rating)) +
@@ -54,7 +62,7 @@ ggplot(dt, aes(model, score, colour = tier)) +
 ```r
 dt <- reach.io::read_silver("EDEN_39001")
 
-# Time series with QC flag colour encoding
+# Time series with flagged readings marked
 plot_hydrograph(dt)
 plot_hydrograph(dt, site_col = "site_id", show_raw = TRUE)
 

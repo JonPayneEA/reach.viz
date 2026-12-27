@@ -43,3 +43,31 @@ test_that("scale_colour_tier() covers Tier 3, Tier 2, Tier 1", {
 test_that("scale_colour_flood() returns a Scale object", {
   expect_s3_class(scale_colour_flood(), "Scale")
 })
+
+test_that("QC scales take codes, labels or both, and label them alike", {
+  labels <- c("Good", "Estimated", "Suspect", "Rejected", "No data", "Below detection")
+  forms  <- list(as.character(1:6), labels, paste(1:6, labels))
+  for (make in list(scale_colour_qc, scale_fill_qc, scale_shape_qc)) {
+    mapped <- lapply(forms, function(form) {
+      s <- make()
+      s$train(form)
+      expect_equal(unname(s$get_labels(form)), labels)
+      unname(s$map(form))
+    })
+    expect_false(anyNA(mapped[[1L]]))
+    expect_identical(mapped[[2L]], mapped[[1L]])
+    expect_identical(mapped[[3L]], mapped[[1L]])
+  }
+})
+
+test_that("every flag, rating, tier and group has a colour of its own", {
+  for (set in list(.QC_COLOURS, .QC_FILLS, .CONDITION_COLOURS, .TIER_COLOURS, .FLOOD_DISCRETE)) {
+    expect_false(anyDuplicated(set) > 0)
+  }
+})
+
+test_that("the condition legend holds only the ratings present, best first", {
+  s <- scale_colour_condition()
+  s$train(c("Critical", "Good"))
+  expect_equal(s$get_limits(), c("Good", "Critical"))
+})

@@ -35,8 +35,8 @@ Good). When multiple models are supplied, they are faceted.
 Factor codes are automatically matched to display labels. If factor values
 in \code{dt} do not match the standard codes, they are used as-is.
 
-The maximum polygon (score = 2 on all factors) is shown as a light grey
-reference. The actual model polygon is filled with the colour corresponding
+The maximum polygon (score = 2 on all factors) is outlined in pale grey. The
+actual model polygon is filled with the colour corresponding
 to the model's overall condition rating.
 }
 \examples{

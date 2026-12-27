@@ -52,15 +52,19 @@ plot_obs_sim_scatter <- function(dt,
 
   p <- ggplot2::ggplot(dt, aes_args) +
     ggplot2::geom_abline(slope = 1, intercept = 0,
-                          colour = "#383838", linewidth = 0.5, linetype = "dashed") +
-    ggplot2::geom_point(alpha = 0.55, size = 1.8) +
+                         colour = .role("reference"), linewidth = 0.5) +
+    (if (is.null(colour_by)) {
+      ggplot2::geom_point(colour = .role("simulated"), alpha = 0.6, size = 1.8)
+    } else {
+      ggplot2::geom_point(alpha = 0.6, size = 1.8)
+    }) +
     ggplot2::coord_equal(xlim = range_all, ylim = range_all) +
     ggplot2::labs(
-      x      = paste0("Observed (", obs, ")"),
-      y      = paste0("Simulated (", sim, ")"),
+      x      = "Observed",
+      y      = "Simulated",
       colour = colour_by
     ) +
-    theme_flood()
+    theme_flood(grid = "xy")
 
   if (!is.null(colour_by)) {
     p <- p + scale_colour_flood(name = colour_by)
@@ -81,9 +85,8 @@ plot_obs_sim_scatter <- function(dt,
 
 #' Plot residual time series
 #'
-#' Draws residuals (simulated minus observed) against time with a zero
-#' reference line. Positive residuals indicate over-prediction; negative
-#' indicate under-prediction. Optionally faceted by site.
+#' Draws residuals (simulated minus observed) against time as bars from zero: blue where the
+#' model runs high and orange where it runs low. Optionally faceted by site.
 #'
 #' @param dt           A data.table with a timestamp column and a residual
 #'   column.
@@ -112,14 +115,15 @@ plot_residuals <- function(dt,
     y    = .data[[residual_col]],
     fill = .data[[residual_col]] >= 0
   )) +
-    ggplot2::geom_col(width = 1, show.legend = FALSE) +
-    ggplot2::geom_hline(yintercept = 0, colour = "#383838", linewidth = 0.5) +
+    ggplot2::geom_col(width = .bar_width(dt[[x]]), show.legend = FALSE, na.rm = TRUE) +
+    ggplot2::geom_hline(yintercept = 0, colour = .role("ink"), linewidth = 0.4) +
     ggplot2::scale_fill_manual(
-      values = c("TRUE" = "#009FAF", "FALSE" = "#D4351C")
+      values = c("TRUE" = .role("simulated"), "FALSE" = .role("alternative"))
     ) +
+    .time_scale(dt[[x]]) +
     ggplot2::labs(
       x = NULL,
-      y = paste0("Residual (", residual_col, ")\nsimulated \u2212 observed")
+      y = "Simulated minus observed"
     ) +
     theme_flood()
 
@@ -166,26 +170,19 @@ plot_performance_metrics <- function(dt,
 
   p <- ggplot2::ggplot(dt_plot, ggplot2::aes(
     x     = .data[[value_col]],
-    y     = site_ordered,
-    colour = .data[[value_col]]
+    y     = site_ordered
   )) +
     ggplot2::geom_segment(
       ggplot2::aes(x = 0, xend = .data[[value_col]],
                    y = site_ordered, yend = site_ordered),
-      colour = "#D8D8D8", linewidth = 0.5
+      colour = .role("pale"), linewidth = 0.6
     ) +
-    ggplot2::geom_point(size = 3) +
-    ggplot2::scale_colour_gradient2(
-      low      = "#D4351C",
-      mid      = "#F9A11B",
-      high     = "#2D7D46",
-      midpoint = 0.5,
-      guide    = "none"
-    ) +
+    ggplot2::geom_point(colour = .role("simulated"), size = 3) +
     ggplot2::labs(x = NULL, y = NULL) +
     ggplot2::facet_wrap(ggplot2::vars(.data[[metric_col]]),
                          scales = "free_x") +
-    theme_flood()
+    theme_flood(grid = "x") +
+    ggplot2::theme(panel.spacing.x = ggplot2::unit(1.5, "lines"))
 
   if (!is.null(thresholds)) {
     thr_dt <- data.table::data.table(
@@ -196,9 +193,9 @@ plot_performance_metrics <- function(dt,
     p <- p + ggplot2::geom_vline(
       data        = thr_dt,
       ggplot2::aes(xintercept = thresh),
-      colour      = "#383838",
-      linetype    = "dashed",
-      linewidth   = 0.5,
+      colour      = .role("threshold"),
+      linetype    = "42",
+      linewidth   = 0.6,
       inherit.aes = FALSE
     )
   }

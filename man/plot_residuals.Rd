@@ -21,9 +21,8 @@ Default \code{"residual"}.}
 A \code{ggplot} object.
 }
 \description{
-Draws residuals (simulated minus observed) against time with a zero
-reference line. Positive residuals indicate over-prediction; negative
-indicate under-prediction. Optionally faceted by site.
+Draws residuals (simulated minus observed) against time as bars from zero: blue where the
+model runs high and orange where it runs low. Optionally faceted by site.
 }
 \examples{
 library(data.table)

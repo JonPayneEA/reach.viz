@@ -3,7 +3,7 @@
 \name{scale_colour_flood}
 \alias{scale_colour_flood}
 \alias{scale_fill_flood}
-\title{General discrete colour scale using the EA flood palette}
+\title{Colour and fill scales for groups}
 \usage{
 scale_colour_flood(name = "Group", ...)
 
@@ -18,7 +18,6 @@ scale_fill_flood(name = "Group", ...)
 A ggplot2 scale object.
 }
 \description{
-Provides up to seven distinct colours drawn from the EA flood information
-palette. Use for grouping variables that do not correspond to QC flags,
-condition ratings, or tiers.
+Six colours in a fixed order, for gauges, sites, methods and other groups with no colour of
+their own. With more than six groups, use facets instead: ggplot2 stops with an error.
 }

@@ -13,8 +13,8 @@
 
 #' Plot a hydrometric time series with QC flag colour encoding
 #'
-#' Draws a line plot of hydrometric data where line colour encodes the QC flag
-#' value. Flags 4 and 5 (Rejected, No data) are drawn as gaps. An optional
+#' Draws the record as a plain line and marks only the flagged readings, each flag with its own
+#' colour and shape. The line breaks where readings are Rejected (4) or missing (5). An optional
 #' background layer shows the raw Bronze value for comparison.
 #'
 #' @param dt A data.table in Silver or Gold format containing at minimum the
@@ -52,11 +52,11 @@ plot_hydrograph <- function(dt,
   .check_dt(dt, c(x, y, flag_col))
 
   dt_plot <- data.table::copy(dt)
-  # Treat flags 4 (Rejected) and 5 (No data) as gaps
-  dt_plot[get(flag_col) %in% c(4L, 5L), (y) := NA_real_]
-  dt_plot[, flag_label := factor(.qc_label(get(flag_col)),
-                                  levels = c("Good", "Estimated", "Suspect",
-                                             "Rejected", "No data", "Below detection"))]
+  # The line breaks at flags 4 (Rejected) and 5 (No data)
+  dt_plot[, line_value := as.numeric(get(y))]
+  dt_plot[get(flag_col) %in% c(4L, 5L), line_value := NA_real_]
+  dt_plot[, flag_label := factor(.qc_label(get(flag_col)), levels = unname(.QC_LABELS))]
+  dt_flagged <- dt_plot[get(flag_col) %in% c(2L, 3L, 4L, 6L) & !is.na(get(y))]
 
   y_lab <- if (!is.null(y_label)) {
     y_label
@@ -67,24 +67,30 @@ plot_hydrograph <- function(dt,
   }
 
   p <- ggplot2::ggplot(dt_plot, ggplot2::aes(
-    x      = .data[[x]],
-    y      = .data[[y]],
-    colour = flag_label,
-    group  = if (!is.null(site_col)) .data[[site_col]] else 1L
+    x     = .data[[x]],
+    group = if (!is.null(site_col)) .data[[site_col]] else 1L
   ))
 
   if (show_raw && "bronze_value" %in% names(dt_plot)) {
     p <- p + ggplot2::geom_line(
       ggplot2::aes(y = bronze_value),
-      colour    = "#D8D8D8",
+      colour    = .role("pale"),
       linewidth = 0.4,
       na.rm     = TRUE
     )
   }
 
   p <- p +
-    ggplot2::geom_line(linewidth = 0.6, na.rm = TRUE) +
+    ggplot2::geom_line(ggplot2::aes(y = line_value), colour = .role("ink"),
+                       linewidth = 0.6, na.rm = TRUE) +
+    ggplot2::geom_point(
+      data = dt_flagged,
+      ggplot2::aes(y = .data[[y]], colour = flag_label, shape = flag_label),
+      size = 1.8, stroke = 0.8
+    ) +
     scale_colour_qc() +
+    scale_shape_qc() +
+    .time_scale(dt_plot[[x]]) +
     ggplot2::labs(
       x     = NULL,
       y     = y_lab,
@@ -102,8 +108,7 @@ plot_hydrograph <- function(dt,
 
 #' Plot observed vs. simulated time series
 #'
-#' Draws a paired line chart with observed values in dark navy and simulated
-#' values in teal. Optionally faceted by site.
+#' Draws observed values in black and simulated values in blue. Optionally faceted by site.
 #'
 #' @param dt A data.table with columns for timestamp, observed value, and
 #'   simulated value. Wide format: one row per timestamp (per site).
@@ -143,17 +148,15 @@ plot_obs_sim_ts <- function(dt,
                               levels = c(obs, sim),
                               labels = c("Observed", "Simulated"))]
 
-  line_colours <- c("Observed" = "#1B3A6B", "Simulated" = "#009FAF")
-  line_sizes   <- c("Observed" = 0.5,       "Simulated" = 0.7)
-
   p <- ggplot2::ggplot(
     dt_long,
-    ggplot2::aes(x = .data[[x]], y = value,
-                 colour = series, linewidth = series)
+    ggplot2::aes(x = .data[[x]], y = value, colour = series)
   ) +
-    ggplot2::geom_line(na.rm = TRUE) +
-    ggplot2::scale_colour_manual(values = line_colours, name = NULL) +
-    ggplot2::scale_linewidth_manual(values = line_sizes, name = NULL) +
+    ggplot2::geom_line(linewidth = 0.7, na.rm = TRUE) +
+    ggplot2::scale_colour_manual(
+      values = c(Observed = .role("observed"), Simulated = .role("simulated")), name = NULL
+    ) +
+    .time_scale(dt_long[[x]]) +
     ggplot2::labs(x = NULL, y = NULL, title = title) +
     theme_flood()
 
@@ -208,19 +211,21 @@ plot_flow_duration <- function(dt,
     )
   }, by = by_cols]
 
-  p <- ggplot2::ggplot(dt_fdc, ggplot2::aes(
-    x      = exceedance_prob,
-    y      = value,
-    colour = if (!is.null(group_col)) .data[[group_col]] else NULL,
-    group  = if (!is.null(group_col)) .data[[group_col]] else 1L
-  )) +
-    ggplot2::geom_line(linewidth = 0.7) +
+  p <- ggplot2::ggplot(dt_fdc, ggplot2::aes(x = exceedance_prob, y = value))
+  p <- if (is.null(group_col)) {
+    p + ggplot2::geom_line(colour = .role("observed"), linewidth = 0.8)
+  } else {
+    p + ggplot2::geom_line(ggplot2::aes(colour = .data[[group_col]], group = .data[[group_col]]),
+                           linewidth = 0.8)
+  }
+  p <- p +
     ggplot2::scale_x_continuous(
       labels = scales::percent_format(accuracy = 1),
-      name   = "Exceedance probability"
+      name   = "Share of time the flow is exceeded",
+      expand = ggplot2::expansion(mult = 0.01)
     ) +
     ggplot2::labs(y = "Flow (m\u00b3/s)", colour = group_col) +
-    theme_flood()
+    theme_flood(grid = "xy")
 
   if (log_y) {
     p <- p + ggplot2::scale_y_log10(
