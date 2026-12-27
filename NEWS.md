@@ -1,3 +1,7 @@
+# reach.viz 0.3.0
+
+- `flood_palette()` gives the six group colours by name, for charts drawn without ggplot2.
+
 # reach.viz 0.2.0
 
 - **One chart style for Flode.** Observed values are black, the model is blue, and colour marks

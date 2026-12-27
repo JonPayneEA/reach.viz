@@ -30,7 +30,8 @@
 )
 
 # Groups take these in order. Orange and sky blue are pale on white, so they come late.
-.FLOOD_DISCRETE <- c("#0072B2", "#D55E00", "#009E73", "#E69F00", "#CC79A7", "#56B4E9")
+.FLOOD_DISCRETE <- c(blue = "#0072B2", vermillion = "#D55E00", green = "#009E73",
+                     orange = "#E69F00", purple = "#CC79A7", sky = "#56B4E9")
 
 # Low to high in one blue, for tiles and maps.
 .FLOOD_LOW  <- "#EAF3F9"
@@ -90,6 +91,30 @@ flood_colours <- function(which = NULL) {
          ". Choose from ", paste(names(.FLOOD_ROLES), collapse = ", "), ".", call. = FALSE)
   }
   .FLOOD_ROLES[which]
+}
+
+#' Colours for groups with no meaning of their own
+#'
+#' The colours [scale_colour_flood()] uses, in the same order, for charts drawn without ggplot2
+#' and for picking one out by name. Use them for series of equal standing, such as gauges or
+#' methods. Anything [flood_colours()] has a meaning for takes that colour instead.
+#'
+#' @param n How many colours, from 1 to 6. Beyond six they become hard to tell apart, so split
+#'   the chart into panels.
+#'
+#' @return A named character vector of hex colours.
+#'
+#' @examples
+#' flood_palette(3)
+#' flood_palette()[["orange"]]
+#'
+#' @export
+flood_palette <- function(n = length(.FLOOD_DISCRETE)) {
+  if (!is.numeric(n) || length(n) != 1L || !n %in% seq_along(.FLOOD_DISCRETE)) {
+    stop("flood_palette(): `n` must be a whole number from 1 to ", length(.FLOOD_DISCRETE),
+         ". For more groups, split the chart into panels.", call. = FALSE)
+  }
+  .FLOOD_DISCRETE[seq_len(n)]
 }
 
 # One role's colour, without its name, for a fixed aesthetic.

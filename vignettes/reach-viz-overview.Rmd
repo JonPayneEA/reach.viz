@@ -51,7 +51,7 @@ Set `base_size` and every other size follows: about 16 for a slide, 11 for a pag
 a page. `theme_flood()` hides legend titles, so put what a legend shows in the subtitle.
 
 Groups with no colour of their own, such as gauges, take six colours in a fixed order from
-`scale_colour_flood()`.
+`scale_colour_flood()`. `flood_palette()` gives the same colours for charts drawn in base R.
 
 ---
 

@@ -169,11 +169,11 @@ scale_fill_tier <- function(name = "Tier", ...) {
 #' @return A ggplot2 scale object.
 #' @export
 scale_colour_flood <- function(name = "Group", ...) {
-  ggplot2::scale_colour_manual(values = .FLOOD_DISCRETE, name = name, ...)
+  ggplot2::scale_colour_manual(values = unname(.FLOOD_DISCRETE), name = name, ...)
 }
 
 #' @rdname scale_colour_flood
 #' @export
 scale_fill_flood <- function(name = "Group", ...) {
-  ggplot2::scale_fill_manual(values = .FLOOD_DISCRETE, name = name, ...)
+  ggplot2::scale_fill_manual(values = unname(.FLOOD_DISCRETE), name = name, ...)
 }
