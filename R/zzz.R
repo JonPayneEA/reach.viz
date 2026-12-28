@@ -25,12 +25,7 @@ utils::globalVariables(c(
   "xmin", "xmax", "segment", "panel", "depth", "top", "scale"
 ))
 
-.onLoad <- function(libname, pkgname) {
-  # S7 dispatches print through S3 under "<package>::<class>", so the plain
-  # print.FlodeTheme registration never matches.
-  registerS3method("print", "reach.viz::FlodeTheme", print.FlodeTheme,
-                   envir = asNamespace(pkgname))
-}
+.onLoad <- function(libname, pkgname) S7::methods_register()
 
 # Set package to being data.table aware
 .datatable.aware = TRUE
