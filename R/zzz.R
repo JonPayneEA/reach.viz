@@ -20,7 +20,9 @@ utils::globalVariables(c(
   # computed columns created inside functions
   ".N", ".SD", "exceedance_prob", "q_lo", "q_hi", "q_med",
   "flag_label", "line_value", "position", "n_flag", "prop_flag", "time_period",
-  "x", "y", "xend", "yend", "label", "name"
+  "x", "y", "xend", "yend", "label", "name",
+  # columns of a chart's description
+  "xmin", "xmax", "segment", "panel", "depth", "top", "scale"
 ))
 
 .onLoad <- function(libname, pkgname) {

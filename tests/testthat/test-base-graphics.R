@@ -1,12 +1,6 @@
 # The base R half of the style. Pictures cannot be read back, so these check what the functions
 # return, the axes they set up, and that every form draws.
 
-quiet_device <- function(env = parent.frame()) {
-  grDevices::pdf(NULL)
-  device <- grDevices::dev.cur()
-  do.call(on.exit, list(bquote(grDevices::dev.off(.(device))), add = TRUE), envir = env)
-}
-
 test_that("flood_plot() draws lines, points, log axes and dates", {
   quiet_device()
   flood_par()

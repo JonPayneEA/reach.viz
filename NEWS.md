@@ -1,3 +1,10 @@
+# reach.viz 0.4.0
+
+- `flood_draw()` and `flood_ggplot()` draw one description of a chart in base R and in ggplot2, so
+  a package's `plot()` and `autoplot()` show the same thing. `flood_layer()` makes the series. They
+  come from `reach.hydro`, where they were internal, so that other packages can use them.
+- ggplot2 4.0.0 or later is needed: a hydrograph's rain and flow panels differ in height.
+
 # reach.viz 0.3.0
 
 - `flood_palette()` gives the six group colours by name, for charts drawn without ggplot2.
