@@ -1,3 +1,7 @@
+# reach.viz 0.4.1
+
+- The theme's `print()` method is registered as the class rules ask. It prints as before.
+
 # reach.viz 0.4.0
 
 - `flood_draw()` and `flood_ggplot()` draw one description of a chart in base R and in ggplot2, so

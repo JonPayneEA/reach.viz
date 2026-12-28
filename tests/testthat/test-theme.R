@@ -69,3 +69,7 @@ test_that("flood_palette() gives the group colours in order", {
   expect_equal(unname(s$map(letters[1:6], letters[1:6])), unname(flood_palette()))
   for (bad in list(0, 7, 1.5, "a", 1:2, NA_real_)) expect_error(flood_palette(bad), "from 1 to 6")
 })
+
+test_that("the package holds no altered copy of print()", {
+  expect_false(exists("print", asNamespace("reach.viz"), inherits = FALSE))
+})

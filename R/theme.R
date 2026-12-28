@@ -65,12 +65,11 @@ flode_theme <- function(base_size    = 11,
   )
 }
 
-#' S3 print method for FlodeTheme
-#'
-#' @param x A `FlodeTheme` object.
-#' @param ... Unused.
-#' @export
-print.FlodeTheme <- function(x, ...) {
+# A handle for print(), which this package does not own. The method is registered against it, never
+# against print() itself: that would leave an altered copy of print() in the package.
+.s7_print <- S7::new_external_generic("base", "print", "x")
+
+S7::method(.s7_print, FlodeTheme) <- function(x, ...) {
   cat("<FlodeTheme>\n")
   cat("  palette   :", x@palette_name, "\n")
   cat("  base_size :", x@base_size, "\n")
