@@ -22,7 +22,9 @@ utils::globalVariables(c(
   "flag_label", "line_value", "position", "n_flag", "prop_flag", "time_period",
   "x", "y", "xend", "yend", "label", "name",
   # columns of a chart's description
-  "xmin", "xmax", "segment", "panel", "depth", "top", "scale"
+  "xmin", "xmax", "segment", "panel", "depth", "top", "scale",
+  # columns of a water-year or season chart
+  "time", "site", "water_year", "total", "keep", ".", "day", "season"
 ))
 
 .onLoad <- function(libname, pkgname) S7::methods_register()

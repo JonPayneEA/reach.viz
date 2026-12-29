@@ -1,3 +1,11 @@
+# reach.viz 0.5.0
+
+- `plot_water_years()` draws a record with a panel for each water year, with thresholds such as QMED
+  across them.
+- `plot_cumulative_rain()` adds up each gauge's rain through each water year, with a line for each.
+- `plot_event_season()` shows when in the year events happen, round a circle.
+- The first two take the series classes in `reach.utils`, which this package now needs.
+
 # reach.viz 0.4.2
 
 - `plot_ensemble_ribbon()` takes any five rising `probs` around the median, such as 5 to 95% or 2.5
