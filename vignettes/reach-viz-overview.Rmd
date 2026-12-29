@@ -82,6 +82,17 @@ plot_hydrograph(dt, site_col = "site_id", title = "Both sites")
 
 ---
 
+## Water years and seasons
+
+`plot_water_years()` sets one gauge's years side by side, and `plot_cumulative_rain()` adds up rain
+through each year, gauge against gauge. `plot_event_season()` shows when in the year floods come.
+
+```{r water-years, fig.height = 3.2}
+day  <- seq(as.Date("2021-10-01"), as.Date("2024-09-30"), by = "day")
+flow <- data.table(dateTime = day, value = 4 + 3 * cos(2 * pi * (as.numeric(day) - 19000) / 365.25))
+plot_water_years(flow, thresholds = c(QMED = 6.5), y_label = "Flow (m3/s)")
+```
+
 ## QC overview
 
 ```{r qc-heatmap}
