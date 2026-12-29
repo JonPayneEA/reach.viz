@@ -39,6 +39,17 @@ test_that("plot_obs_sim_ts() returns a ggplot object", {
   expect_s3_class(p, "ggplot")
 })
 
+test_that("plot_obs_sim_ts() draws events side by side on hours from the peak", {
+  dt <- data.table::data.table(hours = rep(-1:1, 2), observed = 1:6, simulated = 2:7,
+                               event = rep(c("First", "Second"), each = 3))
+  p <- plot_obs_sim_ts(dt, x = "hours", site_col = "event", ncol = 2, x_label = "Hours",
+                       y_label = "Flow")
+  panels <- ggplot2::ggplot_build(p)$layout$layout
+  expect_equal(panels$ROW, c(1, 1), ignore_attr = TRUE)
+  expect_equal(panels$COL, c(1, 2), ignore_attr = TRUE)
+  expect_equal(c(p$labels$x, p$labels$y), c("Hours", "Flow"))
+})
+
 test_that("plot_obs_sim_ts() stops when observed column is missing", {
   dt <- make_obs_sim_dt()
   dt[, observed := NULL]

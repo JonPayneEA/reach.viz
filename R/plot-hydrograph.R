@@ -112,11 +112,14 @@ plot_hydrograph <- function(dt,
 #'
 #' @param dt A data.table with columns for timestamp, observed value, and
 #'   simulated value. Wide format: one row per timestamp (per site).
-#' @param x       Name of the timestamp column. Default `"timestamp"`.
+#' @param x       Name of the timestamp column, or of a number such as the hours from
+#'   each event's peak, so that events share an axis. Default `"timestamp"`.
 #' @param obs     Name of the observed value column. Default `"observed"`.
 #' @param sim     Name of the simulated value column. Default `"simulated"`.
 #' @param site_col Optional column name for faceting by site.
 #' @param title   Plot title. Default `NULL`.
+#' @param ncol    Panels across the page, with `site_col`. Default 1.
+#' @param x_label,y_label Axis titles. Default `NULL`, none.
 #'
 #' @return A `ggplot` object.
 #'
@@ -132,7 +135,10 @@ plot_obs_sim_ts <- function(dt,
                             obs      = "observed",
                             sim      = "simulated",
                             site_col = NULL,
-                            title    = NULL) {
+                            title    = NULL,
+                            ncol     = 1L,
+                            x_label  = NULL,
+                            y_label  = NULL) {
   .check_dt(dt, c(x, obs, sim))
 
   # Melt to long for a clean shared aesthetic
@@ -157,12 +163,12 @@ plot_obs_sim_ts <- function(dt,
       values = c(Observed = .role("observed"), Simulated = .role("simulated")), name = NULL
     ) +
     .time_scale(dt_long[[x]]) +
-    ggplot2::labs(x = NULL, y = NULL, title = title) +
+    ggplot2::labs(x = x_label, y = y_label, title = title) +
     theme_flood()
 
   if (!is.null(site_col)) {
     p <- p + ggplot2::facet_wrap(ggplot2::vars(.data[[site_col]]),
-                                  ncol = 1L, scales = "free_y")
+                                  ncol = ncol, scales = "free_y")
   }
 
   p
