@@ -1,3 +1,8 @@
+# reach.viz 0.6.0
+
+- `plot_obs_sim_ts()` can lay its panels several across (`ncol`) and name its axes. With hours from each
+  peak for `x`, it draws several events side by side.
+
 # reach.viz 0.5.0
 
 - `plot_water_years()` draws a record with a panel for each water year, with thresholds such as QMED

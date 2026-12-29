@@ -10,14 +10,18 @@ plot_obs_sim_ts(
   obs = "observed",
   sim = "simulated",
   site_col = NULL,
-  title = NULL
+  title = NULL,
+  ncol = 1L,
+  x_label = NULL,
+  y_label = NULL
 )
 }
 \arguments{
 \item{dt}{A data.table with columns for timestamp, observed value, and
 simulated value. Wide format: one row per timestamp (per site).}
 
-\item{x}{Name of the timestamp column. Default \code{"timestamp"}.}
+\item{x}{Name of the timestamp column, or of a number such as the hours from
+each event's peak, so that events share an axis. Default \code{"timestamp"}.}
 
 \item{obs}{Name of the observed value column. Default \code{"observed"}.}
 
@@ -26,6 +30,10 @@ simulated value. Wide format: one row per timestamp (per site).}
 \item{site_col}{Optional column name for faceting by site.}
 
 \item{title}{Plot title. Default \code{NULL}.}
+
+\item{ncol}{Panels across the page, with \code{site_col}. Default 1.}
+
+\item{x_label, y_label}{Axis titles. Default \code{NULL}, none.}
 }
 \value{
 A \code{ggplot} object.
