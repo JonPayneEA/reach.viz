@@ -84,6 +84,9 @@
   unname(out)
 }
 
+# The columns .ensemble_quantiles() gives: q_5 for 0.05, q_97.5 for 0.975.
+.quantile_columns <- function(probs) sprintf("q_%g", 100 * probs)
+
 #' Compute ensemble quantiles for geom_ribbon
 #'
 #' Takes a long-format ensemble data.table and returns a wide data.table with
@@ -101,13 +104,11 @@
 .ensemble_quantiles <- function(dt, x_col, value_col, member_col,
                                 group_col = NULL, probs = c(0.1, 0.25, 0.5, 0.75, 0.9)) {
   by_cols <- c(x_col, group_col)
+  q_names <- .quantile_columns(probs)
   out <- dt[, {
     vals <- get(value_col)
-    as.list(stats::quantile(vals, probs = probs, na.rm = TRUE))
+    stats::setNames(as.list(stats::quantile(vals, probs = probs, na.rm = TRUE)), q_names)
   }, by = by_cols]
-  q_names <- paste0("q_", gsub("\\.", "", formatC(probs * 100, format = "d", flag = "0")))
-  old_names <- paste0(formatC(probs * 100, format = "g"), "%")
-  data.table::setnames(out, old_names, q_names, skip_absent = TRUE)
   out
 }
 
