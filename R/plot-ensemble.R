@@ -49,21 +49,21 @@ plot_ensemble_ribbon <- function(dt,
                                  obs_dt     = NULL,
                                  site_col   = NULL) {
   .check_dt(dt, c(x, value_col, member_col))
-  if (length(probs) != 5L || probs[3L] != 0.5) {
-    stop("plot_ensemble_ribbon(): `probs` must be a length-5 vector ",
-         "with the central value 0.5 (the median). ",
+  if (length(probs) != 5L || !isTRUE(probs[3L] == 0.5) || is.unsorted(probs, strictly = TRUE)) {
+    stop("plot_ensemble_ribbon(): `probs` must be a length-5 rising vector ",
+         "with 0.5 (the median) in the middle. ",
          "Default: c(0.1, 0.25, 0.5, 0.75, 0.9).", call. = FALSE)
   }
 
   q_dt <- .ensemble_quantiles(dt, x, value_col, member_col,
                                group_col = site_col, probs = probs)
 
-  # Column names produced by .ensemble_quantiles
-  lo_outer <- paste0("q_", formatC(probs[1L] * 100, format = "d", flag = "0", width = 2))
-  lo_inner <- paste0("q_", formatC(probs[2L] * 100, format = "d", flag = "0", width = 2))
-  median_q <- paste0("q_", formatC(probs[3L] * 100, format = "d", flag = "0", width = 2))
-  hi_inner <- paste0("q_", formatC(probs[4L] * 100, format = "d", flag = "0", width = 2))
-  hi_outer <- paste0("q_", formatC(probs[5L] * 100, format = "d", flag = "0", width = 2))
+  columns  <- .quantile_columns(probs)
+  lo_outer <- columns[1L]
+  lo_inner <- columns[2L]
+  median_q <- columns[3L]
+  hi_inner <- columns[4L]
+  hi_outer <- columns[5L]
 
   band  <- function(low, high) sprintf("%g to %g%%", 100 * probs[low], 100 * probs[high])
   outer <- band(1L, 5L)

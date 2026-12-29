@@ -47,6 +47,20 @@ plot_obs_sim_scatter <- function(dt,
                               colour = .data[[colour_by]])
   }
 
+  # A logarithmic axis has no place for a dry step.
+  if (log_axes) {
+    dry <- (!is.na(dt[[obs]]) & dt[[obs]] <= 0) | (!is.na(dt[[sim]]) & dt[[sim]] <= 0)
+    if (all(dry | is.na(dt[[obs]]) | is.na(dt[[sim]]))) {
+      stop("plot_obs_sim_scatter(): no pair has both flows above 0, so there is nothing to draw ",
+           "on logarithmic axes.", call. = FALSE)
+    }
+    if (any(dry)) {
+      message(sum(dry), " of ", nrow(dt), " points have a flow of 0 or less and are left off the ",
+              "logarithmic axes.")
+      dt <- dt[!dry]
+    }
+  }
+
   # Shared axis limits (square plot)
   range_all <- range(c(dt[[obs]], dt[[sim]]), na.rm = TRUE)
 

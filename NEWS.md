@@ -1,3 +1,10 @@
+# reach.viz 0.4.2
+
+- `plot_ensemble_ribbon()` takes any five rising `probs` around the median, such as 5 to 95% or 2.5
+  to 97.5%. Those two stopped, as only two-digit percentages worked.
+- `plot_obs_sim_scatter(log_axes = TRUE)` draws a record with dry steps. It stopped at the first zero.
+  Points with a flow of 0 or less are left off, and it says how many.
+
 # reach.viz 0.4.1
 
 - The theme's `print()` method is registered as the class rules ask. It prints as before.
